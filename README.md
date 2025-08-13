@@ -1,4 +1,4 @@
-# foundry-lense README
+# Lense README
 
 This is the README for your extension "foundry-lense". After writing up a brief description, we recommend including the following sections.
 
