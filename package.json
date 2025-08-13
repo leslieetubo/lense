@@ -1,0 +1,146 @@
+{
+  "name": "foundry-lense",
+  "displayName": "Foundry Lense",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "foundry-lense.webview",
+        "title": "Web View",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "foundry-lense.terminal",
+        "title": "Term",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "lense-view.deleteEntry",
+        "title": "Delete",
+        "icon": "$(trashcan)"
+      }
+    ],
+    "viewsContainers": {
+			"activitybar": [
+				{
+					"id": "webview",
+					"title": "Foundry Lense",
+					"icon": "media/lense.png"
+				}
+			],
+      "panel": [
+        {
+          "id": "webview",
+          "title": "Foundry Lense",
+          "icon": "media/lense.png"
+        }
+      ]
+		},
+    "views": {
+      "webview": [
+				{
+					"id": "webview",
+					"name": "Controls",
+					"icon": "$(megaphone)",
+					"contextualTitle": "Foundry Lense"
+				},
+        {
+          "id": "lense-view.webview",
+          "name": "Runs",
+          "icon": "media/lense.png"
+        },
+        {
+          "id": "lense-view.resources",
+          "name": "Resources",
+          "icon": "media/lense.png"
+        }
+			]
+    },
+    "viewsWelcome": [
+      {
+        "view": "lense-view.webview",
+        "contents": "In order to use git features, you can open a folder containing a git repository or clone from a URL.\n[Open Folder](command:vscode.openFolder)\n[See Tutorial](command:workbench.action.openWalkthrough)\nTo learn more about how to use Foundry Lense."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "foundry-lense.webview",
+          "when": "view == webview",
+          "group": "navigation"
+        },
+        {
+          "command": "foundry-lense.terminal",
+          "when": "view == lense-view.webview",
+          "group": "navigation"
+        },
+        {
+          "command": "lense-view.deleteEntry",
+          "when": "view == lense-view.resources",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "lense-view.deleteEntry",
+          "when": "view == lense-view.resources",
+          "group": "inline"
+        }
+      ]
+    },
+    "walkthroughs": [
+      {
+        "id": "foundry-lense.sample-walkthrough",
+        "title": "Foundry Lense Sample Walkthrough",
+        "description": "A sample walkthrough",
+        "steps": [
+          {
+            "id": "webviewcommand",
+            "title": "Web View Command",
+            "description": "This step will run a command and check off once it has been run.\n[Run Command](command:getting-started-sample.runCommand)",
+            "media": { "image": "media/image.png", "altText": "Empty image" },
+            "completionEvents": ["onCommand:getting-started-sample.runCommand"]
+          },
+          {
+            "id": "changesetting",
+            "title": "Change Setting",
+            "description": "This step will change a setting and check off when the setting has changed\n[Change Setting](command:getting-started-sample.changeSetting)",
+            "media": { "markdown": "media/markdown.md" },
+            "completionEvents": ["onSettingChanged:getting-started-sample.sampleSetting"]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "pnpm run compile && pnpm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.102.0",
+    "@typescript-eslint/eslint-plugin": "^8.31.1",
+    "@typescript-eslint/parser": "^8.31.1",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.25.1",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.8.2"
+  }
+}
